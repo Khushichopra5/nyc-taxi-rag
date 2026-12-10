@@ -4,6 +4,13 @@ A local, open-source **data-to-insight** system that turns NYC yellow-taxi trip 
 
 **Stack:** PySpark · Delta Lake · DuckDB · Qdrant · BGE embeddings · Ollama (Qwen 2.5) · FastAPI · Great Expectations · Prefect · Streamlit · Kafka (bonus)
 
+## Project documents
+
+- [PLAN.md](PLAN.md) — approved architecture and scope
+- [CHECKLIST.md](CHECKLIST.md) — phase-wise execution record
+- [ACCEPTANCE_REVIEW.md](ACCEPTANCE_REVIEW.md) — PDF requirement-by-requirement review
+- [DEPLOYMENT.md](DEPLOYMENT.md) — local and single-VM deployment
+
 ---
 
 ## What it does
