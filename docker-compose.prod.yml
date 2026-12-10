@@ -1,0 +1,25 @@
+# Production-oriented overlay.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  qdrant:
+    restart: always
+    # Keep Qdrant on the private Docker network in production.
+    ports: !reset []
+
+  ollama:
+    restart: always
+    # Keep Ollama private; the API reaches it over the Compose network.
+    ports: !reset []
+
+  api:
+    restart: always
+
+  dashboard:
+    restart: always
+
+  pipeline:
+    restart: "no"
+
+  kafka:
+    restart: always
+    ports: !reset []

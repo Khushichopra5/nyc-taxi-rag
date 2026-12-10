@@ -1,0 +1,32 @@
+# Local data and generated artifacts
+data/
+demo/*.tmp
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Spark / notebooks
+.spark/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (only if a tool needs it)
+node_modules/
