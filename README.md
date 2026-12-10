@@ -96,6 +96,20 @@ Open:
 
 The first `make up` pulls `qwen2.5:3b-instruct`; this can take several minutes. On a CPU-only machine the first answer may take 60–90 seconds. The `llama3.2:1b` fallback is documented in `.env.example`/deployment notes.
 
+### Optional MinIO path
+
+Local Delta is the default. To run the same pipeline against MinIO:
+
+```bash
+docker compose --profile minio up -d minio minio-init
+# set these in .env, then rerun the pipeline:
+# USE_LOCAL_DELTA=0
+# MINIO_ENDPOINT=http://minio:9000
+make pipeline
+```
+
+The Spark session writes Delta to `s3a://lakehouse/...` and still writes local Parquet snapshots for DuckDB. If MinIO is not available in your environment, keep the default local path.
+
 ### Useful commands
 
 ```bash

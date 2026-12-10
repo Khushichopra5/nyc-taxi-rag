@@ -1,6 +1,13 @@
 # Production-oriented overlay.
 # Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 services:
+  minio:
+    restart: always
+    ports: !reset []
+
+  minio-init:
+    restart: "no"
+
   qdrant:
     restart: always
     # Keep Qdrant on the private Docker network in production.

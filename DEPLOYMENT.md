@@ -13,6 +13,16 @@
 
 The default storage is **local Delta Lake** in the `data/` directory, which is mounted into the pipeline and API containers. The Spark session also supports S3-compatible endpoints via `USE_LOCAL_DELTA=0` and `MINIO_*`.
 
+Optional MinIO profile:
+
+```bash
+docker compose --profile minio up -d minio minio-init
+# .env: USE_LOCAL_DELTA=0, MINIO_ENDPOINT=http://minio:9000
+make pipeline
+```
+
+The API still reads the local Parquet snapshots, so DuckDB remains the query layer in either storage mode.
+
 ---
 
 ## 1. Local deployment
