@@ -16,26 +16,26 @@ data:
 	$(COMPOSE) up -d qdrant
 
 up:
-	$(COMPOSE) up -d qdrant ollama ollama-init api dashboard
+	$(COMPOSE) up -d --build qdrant ollama ollama-init api dashboard
 
 llm:
-	$(COMPOSE) up -d ollama ollama-init
+	$(COMPOSE) up -d --build ollama ollama-init
 
 pipeline:
 	$(COMPOSE) up -d qdrant
-	$(COMPOSE) run --rm pipeline python -m pipeline.flow
+	$(COMPOSE) run --rm --build pipeline python -m pipeline.flow
 
 download:
-	$(COMPOSE) run --rm pipeline python -m pipeline.download
+	$(COMPOSE) run --rm --build pipeline python -m pipeline.download
 
 quality:
-	$(COMPOSE) run --rm pipeline python -m pipeline.quality.run_checkpoint
+	$(COMPOSE) run --rm --build pipeline python -m pipeline.quality.run_checkpoint
 
 index:
-	$(COMPOSE) run --rm pipeline python -m pipeline.embeddings
+	$(COMPOSE) run --rm --build pipeline python -m pipeline.embeddings
 
 api:
-	$(COMPOSE) up -d qdrant api
+	$(COMPOSE) up -d --build qdrant api
 
 dashboard:
 	$(COMPOSE) up -d dashboard
@@ -47,7 +47,7 @@ kafka-demo:
 	bash scripts/kafka_demo.sh
 
 test:
-	$(COMPOSE) run --rm pipeline pytest -q
+	$(COMPOSE) run --rm --build pipeline pytest -q
 
 down:
 	$(COMPOSE) down

@@ -110,6 +110,25 @@ make pipeline
 
 The Spark session writes Delta to `s3a://lakehouse/...` and still writes local Parquet snapshots for DuckDB. If MinIO is not available in your environment, keep the default local path.
 
+### Windows / no `make`
+
+The Makefile assumes a Unix shell. On Windows, use the Docker commands directly:
+
+```powershell
+docker compose up -d qdrant
+docker compose run --rm --build pipeline python -m pipeline.flow
+docker compose up -d --build ollama ollama-init api dashboard
+python scripts/demo.py
+```
+
+Unit tests:
+
+```powershell
+docker compose run --rm --build pipeline pytest -q
+```
+
+For the Kafka demo on Windows, run `scripts/kafka_demo.sh` through **Git Bash**, not WSL bash (WSL may not have Docker Desktop integration).
+
 ### Useful commands
 
 ```bash
