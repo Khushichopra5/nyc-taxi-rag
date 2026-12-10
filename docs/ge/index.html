@@ -1,0 +1,106 @@
+<html><body><h1>Great Expectations checkpoint</h1><pre>{
+  "success": true,
+  "warnings": [],
+  "checks": [
+    {
+      "name": "schema",
+      "success": true,
+      "critical": true,
+      "result": {
+        "observed_value": [
+          "pickup_ts",
+          "dropoff_ts",
+          "fare_amount",
+          "trip_distance",
+          "passenger_count",
+          "payment_type",
+          "pickup_location_id",
+          "pickup_date",
+          "zone",
+          "borough"
+        ]
+      }
+    },
+    {
+      "name": "non_null_keys",
+      "success": true,
+      "critical": true,
+      "result": {
+        "element_count": 100000,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "partial_unexpected_list": []
+      }
+    },
+    {
+      "name": "fare_range",
+      "success": true,
+      "critical": true,
+      "result": {
+        "element_count": 100000,
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_list": []
+      }
+    },
+    {
+      "name": "distance_range",
+      "success": true,
+      "critical": true,
+      "result": {
+        "element_count": 100000,
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_list": []
+      }
+    },
+    {
+      "name": "passenger_range",
+      "success": true,
+      "critical": false,
+      "result": {
+        "element_count": 100000,
+        "missing_count": 7944,
+        "missing_percent": 7.944,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_list": []
+      }
+    },
+    {
+      "name": "payment_types",
+      "success": true,
+      "critical": false,
+      "result": {
+        "element_count": 100000,
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_list": []
+      }
+    },
+    {
+      "name": "row_count",
+      "success": true,
+      "critical": true,
+      "result": {
+        "observed_value": 100000
+      }
+    }
+  ],
+  "sample_rows": 100000
+}</pre></body></html>
